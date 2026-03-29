@@ -1,0 +1,44 @@
+# 医护记录一致性知识图谱检测器 - Docker Compose 配置
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nurse-doctor-kg-api
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - API_PROVIDER=${API_PROVIDER:-anthropic}
+      - API_KEY=${API_KEY:-}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./.env:/app/.env:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # 可选：Redis 队列服务（用于未来扩展任务队列）
+  # redis:
+  #   image: redis:7-alpine
+  #   container_name: nurse-doctor-kg-redis
+  #   ports:
+  #     - "6379:6379"
+  #   volumes:
+  #     - redis_data:/data
+  #   restart: unless-stopped
+  #   healthcheck:
+  #     test: ["CMD", "redis-cli", "ping"]
+  #     interval: 30s
+  #     timeout: 10s
+  #     retries: 3
+
+# volumes:
+#   redis_data:

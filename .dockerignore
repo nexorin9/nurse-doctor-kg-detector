@@ -1,0 +1,62 @@
+# Git
+.git
+.gitignore
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+*.egg
+.eggs/
+dist/
+build/
+
+# 虚拟环境
+venv/
+.venv/
+env/
+.env
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# 测试
+.pytest_cache/
+.coverage
+htmlcov/
+.nox/
+.tox/
+
+# 代码质量
+.ruff_cache/
+.mypy_cache/
+Benchmarks/
+.benchmarks
+
+# 数据和日志
+data/*.csv
+data/*.xlsx
+logs/
+*.log
+
+# 文档
+README.md
+README_EN.md
+*.md
+
+# Docker
+Dockerfile
+docker-compose*.yml
+.dockerignore
+
+# 其他
+*.tmp
+*.temp
+*.bak
+.DS_Store

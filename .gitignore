@@ -1,0 +1,51 @@
+# Environment
+.env
+.venv/
+.venv
+venv/
+venv
+
+# Dependencies
+node_modules/
+
+# Data and Logs
+data/llm_cache/
+data/temp/
+data/*.json
+logs/
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+*.whl
+
+# Testing
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Project specific
+score.json
+*.tmp
+*.temp
+.cache/

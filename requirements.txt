@@ -1,0 +1,33 @@
+# 知识图谱构建
+networkx>=3.1
+
+# 数据处理
+pandas>=2.0.0
+openpyxl>=3.1.2
+
+# 环境变量管理
+python-dotenv>=1.0.0
+
+# LLM API (二选一，根据实际使用情况选择)
+# openai>=1.0.0
+anthropic>=0.18.0
+
+# Web 框架
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+
+# 数据验证
+pydantic>=2.0.0
+
+# 测试框架
+pytest>=7.4.0
+pytest-asyncio>=0.23.0
+
+# 代码质量
+ruff>=0.1.0
+
+# YAML 配置
+pyyaml>=6.0.1
+
+# HTTP 客户端 (用于 API 调用)
+httpx>=0.26.0

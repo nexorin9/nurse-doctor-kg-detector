@@ -1,0 +1,14 @@
+patient_id,diagnosis_id,icd_code,diagnosis_text,diagnosis_type,chapter,department,doctor,diagnosis_time,admission_diagnosis,main_surgery,complications,notes
+P001,D001,I10,高血压,blood circulatory disease (I00-I99),primary,I11.9,高血压性心脏病,secondary,心内科,王医生,2026-03-15 08:00:00,true,,,合并心衰
+P001,D002,I50.9,心力衰竭,blood circulatory disease (I00-I99),primary,I50.9,充血性心力衰竭,primary,心内科,王医生,2026-03-15 08:00:00,true,,,NYHA III级
+P002,D003,E11.9,2型糖尿病伴血糖控制不佳,endocrine diseases (E00-E90),primary,E11.9,2型糖尿病,primary,内分泌科,李医生,2026-03-15 09:00:00,true,,,,
+P003,D004,S72.001,股骨骨折,injury (S00-T98),primary,S72.001,股骨干骨折,primary,骨科,张医生,2026-03-16 10:00:00,true,股骨骨折内固定术,,,
+P003,D005,E78.5,高脂血症,endocrine diseases (E00-E90),secondary,E78.5,高脂血症,secondary,骨科,张医生,2026-03-16 10:00:00,false,,,,
+P004,D006,K29.101,急性胃炎,digestive diseases (K00-K93),primary,K29.101,急性胃炎,primary,消化内科,赵医生,2026-03-17 14:00:00,true,,,,
+P005,D007,I48.901,心房颤动,blood circulatory disease (I00-I99),primary,I48.901,心房颤动,primary,心内科,刘医生,2026-03-17 16:00:00,true,,,,
+P005,D008,I10,原发性高血压,blood circulatory disease (I00-I99),secondary,I10,原发性高血压,secondary,心内科,刘医生,2026-03-17 16:00:00,false,,,,
+P006,D009,N18.901,慢性肾功能不全,genitourinary diseases (N00-N99),primary,N18.901,慢性肾功能不全,primary,肾内科,周医生,2026-03-18 08:00:00,true,,,CKD 3期
+P006,D010,E78.501,高脂血症,endocrine diseases (E00-E90),secondary,E78.5,高脂血症,secondary,肾内科,周医生,2026-03-18 08:00:00,false,,,,
+P007,D011,I63.901,脑梗死,nervous system diseases (G00-G99),primary,I63.901,脑梗死,primary,神经内科,吴医生,2026-03-18 11:00:00,true,,偏瘫后遗症,,
+P007,D012,I10,原发性高血压,blood circulatory disease (I00-I99),secondary,I10,原发性高血压,secondary,神经内科,吴医生,2026-03-18 11:00:00,false,,,,
+P008,D013,K35.901,急性阑尾炎,digestive diseases (K00-K93),primary,K35.901,急性阑尾炎,primary,普外科,郑医生,2026-03-19 09:00:00,true,阑尾切除术（腹腔镜）,,

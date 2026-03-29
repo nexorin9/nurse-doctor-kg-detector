@@ -1,0 +1,423 @@
+# 矛盾检测规则配置文件
+# 支持医院自定义扩充
+
+# 规则说明：
+# - rule_id: 规则唯一标识
+# - name: 规则名称
+# - description: 规则描述
+# - category: 映射类别 (diet/activity/medication/monitoring)
+# - nursing_keywords: 护理诊断关键词列表
+# - forbidden_patterns: 禁忌的医嘱模式（正则表达式）
+# - expected_patterns: 期望的医嘱模式（正则表达式），用于监测类规则
+# - contradiction_type: 矛盾类型 (diet_medication/activity_medication/monitoring_medication/etc)
+# - risk_level: 风险等级 (critical/high/medium/low/info)
+# - priority: 规则优先级 (critical/high/medium/low/info)
+# - enabled: 规则是否启用
+
+rules:
+  # ========== 饮食类矛盾检测规则 ==========
+
+  - rule_id: DIET_001
+    name: 低盐饮食 vs 高盐输液
+    description: 护理记录'低盐/低钠饮食'，但医嘱包含高盐输液（如500ml生理盐水）
+    category: diet
+    nursing_keywords:
+      - 低盐
+      - 低钠
+      - 限盐
+      - 少盐
+      - 限钠
+    forbidden_patterns:
+      - 0\.9%.*氯化钠.*500ml
+      - ns.*500
+      - 生理盐水.*500ml
+      - 浓氯化钠
+      - 10%.*氯化钠
+      - 3%.*氯化钠
+      - 乳酸钠林格
+      - 高盐
+    expected_patterns: []
+    contradiction_type: diet_medication
+    risk_level: high
+    priority: high
+    enabled: true
+
+  - rule_id: DIET_002
+    name: 低脂饮食 vs 脂肪乳
+    description: 护理记录'低脂饮食'，但医嘱包含脂肪乳剂
+    category: diet
+    nursing_keywords:
+      - 低脂
+      - 限脂
+      - 少油
+      - 低油
+    forbidden_patterns:
+      - 脂肪乳
+      - 丙泊酚
+      - 力文
+      - 力期间
+      - 20%.*脂肪乳
+      - intralipid
+    expected_patterns: []
+    contradiction_type: diet_medication
+    risk_level: medium
+    priority: medium
+    enabled: true
+
+  - rule_id: DIET_003
+    name: 低蛋白饮食 vs 高蛋白营养
+    description: 护理记录'低蛋白饮食'，但医嘱包含高蛋白营养液
+    category: diet
+    nursing_keywords:
+      - 低蛋白
+      - 限蛋白
+      - 少蛋白
+    forbidden_patterns:
+      - 高蛋白
+      - 蛋白粉
+      - 瑞高
+      - 瑞代
+      - 10%.*复方氨基酸
+      - 15%.*复方氨基酸
+    expected_patterns: []
+    contradiction_type: diet_medication
+    risk_level: medium
+    priority: medium
+    enabled: true
+
+  - rule_id: DIET_004
+    name: 糖尿病饮食 vs 糖水输液
+    description: 护理记录'糖尿病饮食/低糖饮食'，但医嘱包含糖水输液
+    category: diet
+    nursing_keywords:
+      - 糖尿病饮食
+      - 低糖
+      - 限糖
+      - 糖尿病
+      - 降糖饮食
+    forbidden_patterns:
+      - 5%.*葡萄糖
+      - 10%.*葡萄糖
+      - 25%.*葡萄糖
+      - 50%.*葡萄糖
+      - 5%gs
+      - 10%gs
+      - 葡萄糖氯化钠.*500
+      - gns.*500
+      - 5%.*糖盐水
+    expected_patterns: []
+    contradiction_type: diet_medication
+    risk_level: high
+    priority: high
+    enabled: true
+
+  - rule_id: DIET_005
+    name: 禁食 vs 经口进食
+    description: 护理记录'禁食/流食'，但医嘱包含普食相关医嘱
+    category: diet
+    nursing_keywords:
+      - 禁食
+      - 空腹
+      - 胃肠减压
+      - 鼻饲流食
+    forbidden_patterns:
+      - 普食
+      - 正常饮食
+      - 软食
+      - 半流食
+      - 鼓励进食
+      - 经口进食
+      - 口服
+    expected_patterns: []
+    contradiction_type: diet_medication
+    risk_level: critical
+    priority: critical
+    enabled: true
+
+  # ========== 活动类矛盾检测规则 ==========
+
+  - rule_id: ACTIVITY_001
+    name: 绝对卧床 vs 下床活动
+    description: 护理记录'绝对卧床/制动'，但医嘱包含下床活动相关医嘱
+    category: activity
+    nursing_keywords:
+      - 绝对卧床
+      - 严格卧床
+      - 禁止下床
+      - 制动
+      - 强迫卧床
+    forbidden_patterns:
+      - 下床
+      - 离床
+      - 活动
+      - 步行
+      - 行走
+      - 扶助.*活动
+      - 协助.*活动
+    expected_patterns: []
+    contradiction_type: activity_medication
+    risk_level: critical
+    priority: critical
+    enabled: true
+
+  - rule_id: ACTIVITY_002
+    name: 卧床休息 vs 下床步行
+    description: 护理记录'卧床休息'，但医嘱包含下床步行相关医嘱
+    category: activity
+    nursing_keywords:
+      - 卧床
+      - 卧床休息
+      - 床上休息
+      - 绝对卧床
+    forbidden_patterns:
+      - 下床
+      - 离床
+      - 步行.*走廊
+      - 行走
+    expected_patterns: []
+    contradiction_type: activity_medication
+    risk_level: medium
+    priority: medium
+    enabled: true
+
+  - rule_id: ACTIVITY_003
+    name: 心衰限制活动 vs 剧烈活动
+    description: 护理记录'限制活动'或心衰患者，但医嘱包含可能增加心脏负荷的活动
+    category: activity
+    nursing_keywords:
+      - 限制活动
+      - 避免剧烈活动
+      - 减少活动
+      - 心衰
+      - 心功能不全
+      - 心功能II级
+      - 心功能III级
+    forbidden_patterns:
+      - 剧烈活动
+      - 重体力
+      - 跑步
+      - 负重
+      - 爬楼
+    expected_patterns: []
+    contradiction_type: activity_medication
+    risk_level: medium
+    priority: medium
+    enabled: true
+
+  # ========== 用药类矛盾检测规则 ==========
+
+  - rule_id: MEDICATION_001
+    name: 降糖药 vs 缺少血糖监测
+    description: 护理记录使用降糖药物，但缺少血糖监测相关护理指导
+    category: medication
+    nursing_keywords:
+      - 胰岛素
+      - 降糖
+      - 二甲双胍
+      - 格列齐特
+      - 格列美脲
+      - 阿卡波糖
+      - 吡格列酮
+      - 利拉鲁肽
+    forbidden_patterns: []
+    expected_patterns:
+      - 血糖
+      - 低血糖
+      - 血糖监测
+      - 监测血糖
+    contradiction_type: monitoring_medication
+    risk_level: medium
+    priority: medium
+    enabled: true
+
+  - rule_id: MEDICATION_003
+    name: 利尿剂 vs 缺少出入量记录
+    description: 护理记录使用利尿剂，但缺少出入量记录相关护理医嘱
+    category: medication
+    nursing_keywords:
+      - 利尿剂
+      - 呋塞米
+      - 氢氯噻嗪
+      - 螺内酯
+      - 托拉塞米
+      - 布美他尼
+    forbidden_patterns: []
+    expected_patterns:
+      - 出入量
+      - 记录.*入量
+      - 记录.*出量
+      - 尿量
+      - 出量
+    contradiction_type: monitoring_medication
+    risk_level: medium
+    priority: medium
+    enabled: true
+
+  - rule_id: MEDICATION_004
+    name: 抗凝药 vs 缺少凝血监测
+    description: 护理记录使用抗凝药物，但缺少凝血功能监测相关医嘱
+    category: medication
+    nursing_keywords:
+      - 抗凝
+      - 华法林
+      - 肝素
+      - 低分子肝素
+      - 利伐沙班
+      - 达比加群
+      - 阿哌沙班
+    forbidden_patterns: []
+    expected_patterns:
+      - 凝血
+      - 出血
+      - 血常规
+      - inr
+      - INR
+      - 凝血功能
+    contradiction_type: monitoring_medication
+    risk_level: high
+    priority: high
+    enabled: true
+
+  - rule_id: MEDICATION_005
+    name: 抗生素 vs 缺少感染监测
+    description: 护理记录使用抗生素，但缺少感染指标监测相关医嘱
+    category: medication
+    nursing_keywords:
+      - 抗生素
+      - 抗菌药
+      - 头孢
+      - 青霉素
+      - 喹诺酮
+      - 碳青霉烯
+      - 阿奇霉素
+      - 左氧氟沙星
+    forbidden_patterns: []
+    expected_patterns:
+      - 体温
+      - 血常规
+      - crp
+      - pct
+      - 感染指标
+      - 白细胞
+    contradiction_type: monitoring_medication
+    risk_level: low
+    priority: low
+    enabled: true
+
+  # ========== 监测类矛盾检测规则 ==========
+
+  - rule_id: MONITORING_001
+    name: 记录出入量 vs 无出入量安排
+    description: 护理记录要求'记录出入量'，但医嘱中无出入量统计相关安排
+    category: monitoring
+    nursing_keywords:
+      - 记录出入量
+      - 出入量记录
+      - 出入量统计
+      - 记录出量
+      - 记录入量
+    forbidden_patterns: []
+    expected_patterns:
+      - 出入量
+      - 出量
+      - 入量
+      - 尿量
+      - 引流量
+    contradiction_type: monitoring_medication
+    risk_level: low
+    priority: low
+    enabled: true
+
+  - rule_id: MONITORING_002
+    name: 心电监护 vs 无心脏指征
+    description: 护理记录'心电监护'，但无明确的心脏相关诊断或药物依据
+    category: monitoring
+    nursing_keywords:
+      - 心电监护
+      - 心电监测
+      - 心监护
+      - 持续心电
+    forbidden_patterns: []
+    expected_patterns:
+      - 心电
+      - 心率
+      - 血压
+      - 血氧
+      - 心脏
+      - 心内科
+      - 胺碘酮
+      - 洋地黄
+      - 多巴胺
+      - 硝酸甘油
+    contradiction_type: monitoring_medication
+    risk_level: low
+    priority: low
+    enabled: true
+
+  - rule_id: MONITORING_003
+    name: 记24h尿量 vs 无肾/心疾病指征
+    description: 护理记录'记24小时尿量'，但无相关肾脏或心脏疾病诊断支持
+    category: monitoring
+    nursing_keywords:
+      - 记24小时尿量
+      - 24小时尿
+      - 尿量记录
+      - 精确尿量
+    forbidden_patterns: []
+    expected_patterns:
+      - 肾
+      - 泌尿
+      - 心衰
+      - 肾衰
+      - 水肿
+      - 肾功能
+    contradiction_type: monitoring_medication
+    risk_level: low
+    priority: low
+    enabled: true
+
+  - rule_id: MONITORING_004
+    name: 高频血压监测 vs 无危重指征
+    description: 护理记录'每小时测血压'，但无危重/术后/休克等明确指征
+    category: monitoring
+    nursing_keywords:
+      - 每小时测血压
+      - 血压监测
+      - 持续血压
+      - 有创血压
+      - q1h血压
+    forbidden_patterns: []
+    expected_patterns:
+      - 危重
+      - 术后
+      - 休克
+      - 出血
+      - 麻醉
+      - 血管活性
+      - 多巴胺
+      - 去甲肾上腺素
+      - 硝普钠
+    contradiction_type: monitoring_medication
+    risk_level: low
+    priority: low
+    enabled: true
+
+# ========== 医院自定义扩展区域 ==========
+# 在下方添加医院特定规则
+# custom_rules:
+#   - rule_id: CUSTOM_001
+#     name: 低钾饮食 vs 补钾药物
+#     description: 护理记录'低钾饮食'，但医嘱包含补钾药物
+#     category: diet
+#     nursing_keywords:
+#       - 低钾
+#       - 限钾
+#     forbidden_patterns:
+#       - 氯化钾
+#       - 枸橼酸钾
+#       - 葡萄糖酸钾
+#     expected_patterns: []
+#     contradiction_type: diet_medication
+#     risk_level: medium
+#     priority: medium
+#     enabled: true
